@@ -1,0 +1,279 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Roof from "../components/Roof.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { phones, telegram, email, address, socials, SOON } from "../data/site";
+import tenorCyr from "@fontsource/tenor-sans/files/tenor-sans-cyrillic-400-normal.woff2?url";
+
+import livingWide from "../assets/img/living-wide.jpg";
+import kitchenWide from "../assets/img/kitchen-wide.jpg";
+import hallPortrait from "../assets/img/hall-portrait.jpg";
+import bathPortrait from "../assets/img/bath-portrait.jpg";
+import livingPortrait from "../assets/img/living-portrait.jpg";
+import tableDetail from "../assets/img/table-detail.jpg";
+
+const title = "Дизайн і ремонт під ключ у Києві з 2004 року | NSDgroup";
+const description = "NSDgroup: дизайн інтер’єру, ремонт квартир, будинків і котеджів, проєктування й будівництво в Києві та області. Безкоштовний виїзд для оцінки.";
+const h1 = "Дизайн і ремонт під ключ у Києві — під одним дахом з 2004 року";
+
+const rooms = [
+  { id: "remont", title: "Ремонт квартири", text: "Під ключ, власними бригадами майстрів з особистим прорабом на об’єкті.", big: true, items: ["Капітальний ремонт", "Євроремонт", "Вторинне житло", "Однокімнатні квартири"] },
+  { id: "dyzain", title: "Дизайн-проєкт", text: "Дизайн інтер’єру квартир і будинків: 3D-візуалізація й авторський нагляд." },
+  { id: "budynok", title: "Будинок або котедж", text: "Ремонт будинків і котеджів під ключ у Києві та області." },
+  { id: "budivnytstvo", title: "Проєктування й будівництво", text: "Проєкт, візуалізація, організація й управління роботами, будівництво." },
+  { id: "komertsiia", title: "Комерційні приміщення", text: "Дизайн інтер’єру офісів." },
+];
+
+const steps = [
+  { title: "Виїзд і заміри", text: "Майстер або інженер безкоштовно приїжджає оцінити об’єкт." },
+  { title: "Дизайн-проєкт і 3D", text: "Планування й 3D-візуалізація інтер’єру до початку робіт." },
+  { title: "Кошторис", text: "Кошторис робіт стає основою для оплати етапами." },
+  { title: "Ремонт власними бригадами", text: "Майстри зі стажем від 5 років.", chip: "Особистий прораб" },
+  { title: "Поетапна оплата", text: "Оплату розбито на етапи за кошторисом.", chip: "Поетапна оплата за кошторисом" },
+  { title: "Авторський нагляд і здача", text: "Дизайнер супроводжує реалізацію проєкту до здачі." },
+];
+
+const objects = [
+  { name: "ЖК «Новопечерські Липки»", area: "120 м²", kind: "лофт" },
+  { name: "Бульвар Лесі Українки", area: "125 м²", kind: "скандинавський стиль" },
+  { name: "ЖК «Італійський квартал»", area: "2-кімнатна", kind: "квартира" },
+];
+
+const figures = [
+  { value: "854+", label: "ремонтів квартир" },
+  { value: "297+", label: "ремонтів будинків" },
+  { value: "406+", label: "дизайнів приміщень" },
+  { value: "70%", label: "клієнтів замовляють повний комплекс послуг" },
+];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "NSDgroup",
+  slogan: "Від ідеї до реалізації!",
+  foundingDate: "2004",
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  email: email.label,
+  address: { "@type": "PostalAddress", streetAddress: address.street, addressLocality: address.city, postalCode: address.postal, addressCountry: "UA" },
+  areaServed: ["Київ", "Київська область"],
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={tenorCyr} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <!-- 1. Перший екран -->
+  <Section id="top" class="hero" rec="R-102,R-104">
+    <div class="container hero__in">
+      <Roof variant="hero" class="hero__roof hero__roof--wide" />
+      <Roof variant="hero-mobile" class="hero__roof hero__roof--narrow" />
+      <span class="hero__leg" aria-hidden="true"></span>
+      <div class="hero__copy">
+        <h1 class="hero__h1">{h1}</h1>
+        <p class="hero__lead">Від ідеї до реалізації: дизайн-проєкт, кошторис, ремонт і авторський нагляд робить одна команда.</p>
+        <div class="hero__actions">
+          <a class="btn btn--navy" href={phones[0].href}><Icon name="phone" />Подзвонити</a>
+          <a class="btn btn--navy-outline" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+        </div>
+        <a class="hero__more" href="#obiekty"><span>Подивитися об’єкти</span><Icon name="arrow-down" size={18} /></a>
+      </div>
+      <figure class="hero__figure">
+        <Picture src={livingWide} formats={["avif", "webp"]} widths={[400, 640]} sizes="(min-width: 1024px) 400px, (min-width: 768px) 360px, calc(100vw - 40px)" alt="Світла вітальня з диваном, кухнею-студією і великими вікнами" loading="eager" decoding="async" class="hero__img" />
+        <figcaption>Інтер’єр з відео NSDgroup</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. Напрями -->
+  <Section id="napriamy" class="rooms" rec="R-103">
+    <div class="container">
+      <div class="rooms__head">
+        <h2 class="h2">П’ять напрямів під одним дахом</h2>
+        <p class="rooms__intro">Оберіть свою задачу: за кожною стоїть та сама команда, від дизайнера до прораба.</p>
+      </div>
+      <div class="rooms__house">
+        <Roof variant="thin" class="rooms__roof" />
+        <ul class="rooms__plan">
+          {rooms.map((r) => (
+            <li class:list={["room", `room--${r.id}`, { "room--big": r.big }]}>
+              <h3 class="room__title">{r.title}</h3>
+              <p class="room__text">{r.text}</p>
+              {r.items && <ul class="room__items">{r.items.map((it) => <li>{it}</li>)}</ul>}
+              <FutureLink note={SOON} class="room__more">Детальніше<Icon name="arrow-right" size={18} class="room__arrow" /></FutureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Об'єкти -->
+  <Section id="obiekty" class="works" rec="R-112,R-306">
+    <div class="container">
+      <div class="works__head">
+        <h2 class="h2">Об’єкти</h2>
+        <p class="works__intro">Кадри інтер’єрів з відео NSDgroup на YouTube.</p>
+      </div>
+      <div class="works__wall">
+        <figure class="frame frame--kitchen" data-reveal="curtain">
+          <Picture src={kitchenWide} formats={["avif", "webp"]} widths={[480, 691]} sizes="(min-width: 1024px) 691px, calc(100vw - 40px)" alt="Кухня з білими фасадами, вбудованою духовкою і рожевим диваном" loading="lazy" decoding="async" />
+          <figcaption>ЖК «Діброва парк», огляд готового ремонту</figcaption>
+        </figure>
+        <figure class="frame frame--hall" data-reveal="curtain" style="--reveal-delay:80ms">
+          <Picture src={hallPortrait} formats={["avif", "webp"]} widths={[397]} sizes="(min-width: 1024px) 397px, calc(50vw - 32px)" alt="Світлий передпокій з високими білими дверима і консоллю" loading="lazy" decoding="async" />
+          <figcaption>Передпокій</figcaption>
+        </figure>
+        <figure class="frame frame--bath" data-reveal="curtain">
+          <Picture src={bathPortrait} formats={["avif", "webp"]} widths={[397]} sizes="(min-width: 1024px) 300px, calc(50vw - 32px)" alt="Ванна кімната з підсвіченими нішами, дерев’яними панелями і круглим дзеркалом" loading="lazy" decoding="async" />
+          <figcaption>Ванна кімната</figcaption>
+        </figure>
+        <figure class="frame frame--living" data-reveal="curtain" style="--reveal-delay:80ms">
+          <Picture src={livingPortrait} formats={["avif", "webp"]} widths={[397]} sizes="(min-width: 1024px) 397px, calc(50vw - 32px)" alt="Вітальня з м’яким диваном, підлогою ялинкою і вбудованим світлом" loading="lazy" decoding="async" />
+          <figcaption>Вітальня</figcaption>
+        </figure>
+        <figure class="frame frame--table" data-reveal="curtain" style="--reveal-delay:160ms">
+          <Picture src={tableDetail} formats={["avif", "webp"]} widths={[422]} sizes="(min-width: 1024px) 300px, calc(50vw - 32px)" alt="Скляний столик на основі зі стовбура дерева" loading="lazy" decoding="async" />
+          <figcaption>Деталь вітальні</figcaption>
+        </figure>
+      </div>
+
+      <div class="works__list">
+        <h3 class="works__list-title">Серед об’єктів компанії</h3>
+        <ul class="objects">
+          {objects.map((o) => (
+            <li class="objects__row">
+              <span class="objects__name">{o.name}</span>
+              <span class="objects__area">{o.area}</span>
+              <span class="objects__kind">{o.kind}</span>
+            </li>
+          ))}
+        </ul>
+        <FutureLink note={SOON} class="link-soon">Усе портфоліо<Icon name="arrow-right" size={18} /></FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Як ми працюємо -->
+  <Section id="yak-pratsiuiemo" class="process" rec="R-107">
+    <div class="container">
+      <h2 class="h2 process__h2">Від заміру до ключів</h2>
+      <div class="process__house" data-reveal="steps">
+        <Roof variant="bracket" class="process__roof" />
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li class="step" style={`--i:${i}`}>
+              <span class="step__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text">{s.text}</p>
+              {s.chip && <p class="step__chip">{s.chip}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Вартість -->
+  <Section id="vartist" class="price on-navy" rec="R-104">
+    <div class="container price__in">
+      <Roof variant="thin" class="price__roof" />
+      <div class="price__grid">
+        <h2 class="h2 price__h2">Вартість рахуємо після безкоштовного виїзду</h2>
+        <ul class="price__facts">
+          <li><h3>Площа</h3><p>Ремонт і дизайн рахуються за квадратний метр вашого об’єкта.</p></li>
+          <li><h3>Дизайн окремо або в пакеті</h3><p>Дизайн-проєкт можна замовити окремо або разом з ремонтом під ключ.</p></li>
+          <li><h3>Кошторис</h3><p>Після оцінки ви отримуєте кошторис і платите поетапно.</p></li>
+        </ul>
+        <div class="price__actions">
+          <a class="btn btn--yellow" href={phones[0].href}><Icon name="phone" />Подзвонити</a>
+          <a class="btn btn--white-outline" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+        </div>
+        <p class="price__more"><FutureLink note={SOON} class="link-soon price__calc">Розрахувати вартість онлайн</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Про компанію -->
+  <Section id="pro-kompaniiu" class="about" rec="R-107">
+    <div class="container about__grid">
+      <div class="about__year">
+        <h2 class="h2 about__h2">Одна команда від ідеї до ключів</h2>
+        <p class="about__since"><span class="about__since-pre">з</span> 2004</p>
+        <p class="about__text">NSDgroup займається ремонтними й будівельними роботами з 2004 року. Працюють власні бригади майстрів зі стажем від 5 років і 7 дизайнерів з досвідом від 5 років.</p>
+        <FutureLink note={SOON} class="link-soon">Програма „Приведи друга“</FutureLink>
+      </div>
+      <div class="about__figs">
+        <dl class="figs">
+          {figures.map((f) => (
+            <div class="fig">
+              <dt class="fig__label">{f.label}</dt>
+              <dd class="fig__value">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="figs__source">За даними компанії</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Контакти -->
+  <Section id="kontakty" class="contacts" rec="R-106">
+    <div class="container">
+      <Roof variant="thin" class="contacts__roof" />
+      <div class="contacts__grid">
+        <div class="contacts__main">
+          <h2 class="h2">Контакти</h2>
+          <ul class="contacts__phones">
+            {phones.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+          </ul>
+          <div class="contacts__actions">
+            <a class="btn btn--navy" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+            <a class="btn btn--navy-outline" href={email.href}><Icon name="mail" />{email.label}</a>
+          </div>
+          <dl class="contacts__info">
+            <div><dt>Офіс</dt><dd>{address.street}, {address.city}, {address.postal}</dd></div>
+            <div><dt>Графік</dt><dd>{address.hours}</dd></div>
+            <div><dt>Працюємо</dt><dd>Київ і Київська область</dd></div>
+          </dl>
+          <a class="link-arrow" href={address.map} target="_blank" rel="noopener"><Icon name="pin" size={18} /><span>Відкрити адресу на карті</span></a>
+        </div>
+
+        <div class="request" role="group" aria-labelledby="request-title">
+          <h3 class="request__title" id="request-title">Заявка на розрахунок</h3>
+          <div class="field">
+            <label for="rq-name">Ім’я</label>
+            <input id="rq-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="rq-phone">Телефон</label>
+            <input id="rq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="field">
+            <label for="rq-need">Що потрібно</label>
+            <select id="rq-need" name="need">
+              <option>Дизайн-проєкт</option>
+              <option>Ремонт квартири</option>
+              <option>Будинок або котедж</option>
+              <option>Комерційне приміщення</option>
+            </select>
+          </div>
+          <button class="btn btn--disabled request__send" type="button" aria-disabled="true" aria-describedby="request-note">Надіслати заявку</button>
+          <p class="request__note" id="request-note">Онлайн-заявка з’явиться в повній версії сайту. Зараз найшвидше: <a href={phones[0].href}>{phones[0].label}</a> або <a href={telegram.href} target="_blank" rel="noopener">Telegram</a>.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

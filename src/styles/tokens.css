@@ -1,0 +1,63 @@
+/* Hallmark · shape: yellow roof hero, plan of five rooms, offset frame wall + object list, process under one bracket roof, navy price field, big year + company figures, contacts with inactive form · genre: modern-minimal · theme: custom · job: hire · idea: "Під одним дахом: жовтий дах із логотипа NSD — єдина графіка сторінки; під ним пропозиція, п'ять напрямів як кімнати одного дому, шлях від заміру до ключів і контакти" · vibe: "брендовий жовтий, темно-синій дах, спокійно, конкретно" · surface: absolute white (#FFFFFF, approved in concept.md)
+ * paper: #FFFFFF · accent: #F3AE19 · display: Tenor Sans · body: Fira Sans · hero: суцільне жовте поле під темно-синім дахом логотипа, H1, дзвінок і Telegram, кадр-вікно під правим схилом · nav: navy sticky bar, logo PNG, 6 anchors + Блог (future), phone as text, Telegram; 390 phone icon + full-screen navy menu + bottom bar · footer: navy, logo, channels, address, socials, future policies · imagery: client photos · signature: темно-синій дах логотипа над жовтим першим екраном і план п'яти «кімнат» під тим самим дахом
+ * axes: white/humanist-display/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (video frames 400–900 px), shown at medium size, never wider than native × 1.15, with neutral captions */
+/* Hallmark · waive 23 · accent #F3AE19 fills the whole first screen · design/concept.md §5 «жовтий працює масою (перший екран)», colour of the client logo */
+/* Hallmark · waive 44c · frame centre 231px below the text centre at 1440 · the frame hangs from the vertical leg of the logo roof and drops 96px into the services section as a window (concept.md first screen); centring it beside the text would cut the leg and the overhang */
+/* Hallmark · waive 7b · #FFFFFF as page paper and text on navy · concept.md palette fixes «Фон #FFFFFF» and white «GROUP» of the client logo; the cool paper #F3F3F6 alternates sections */
+/* Hallmark · answered F4 · one primary role drawn per surface: navy fill on the yellow hero and on white, yellow fill on the navy price field; never both on one surface, as concept.md button rules fix */
+/* Hallmark · footer: navy logo strip with two groups (channels, office + socials); the section list was dropped because it repeated the header anchors */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* palette */
+  --color-accent: #F3AE19;
+  --color-accent-hover: #FFC94D;
+  --color-accent-ink: #1C1F40;
+  --color-navy: #1C1F40;
+  --color-navy-hover: #2A2E5C;
+  --color-white: #FFFFFF;
+  --color-paper: #F3F3F6;
+  --color-muted: #545771;
+  --color-line: #8A8CA3;
+  --color-on-navy-muted: #B9BBD0;
+
+  /* roles (base names) */
+  --color-bg: var(--color-white);
+  --color-text: var(--color-navy);
+
+  /* type */
+  --font-display: "Tenor Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.375rem, 1.35rem + 3.9vw, 5rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
+  --fs-h3: clamp(1.375rem, 1.24rem + .45vw, 1.625rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + .12vw, 1.125rem);
+  --fs-lead: clamp(1.0625rem, .98rem + .4vw, 1.25rem);
+  --fs-small: clamp(.875rem, .86rem + .08vw, .9375rem);
+  --fs-figure: clamp(3rem, 2.3rem + 2.6vw, 4.5rem);
+  --fs-year: clamp(5.5rem, 3.8rem + 6.6vw, 10rem);
+  --fs-phone: clamp(1.75rem, 1.45rem + 1.1vw, 2.5rem);
+
+  /* rhythm 8 */
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 48px; --s-6: 72px; --s-7: 112px; --s-8: 160px;
+  --section-y: clamp(72px, 40px + 6vw, 136px);
+
+  /* grid: 12 columns, container 1280, fields 20 / 48 / 80 */
+  --container: 1280px;
+  --gutter: 24px;
+  --space: clamp(20px, 2px + 5.2vw, 80px);
+  --radius: 2px;
+  --roof: 10px;
+
+  /* chrome */
+  --header-h: 72px;
+  --btn-h: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 56px; --btn-h: 52px; --roof: 6px; }
+}

@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo-on-navy.png";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, phones, telegram, email, SOON } from "../data/site";
+---
+<header class="hdr" data-rec="R-103,R-104">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top">
+      <Image src={logo} alt="NSDgroup, на початок сторінки" widths={[132, 264]} sizes="132px" width={132} height={50} loading="eager" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Основна навігація">
+      <ul>
+        {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        <li><FutureLink note={SOON} class="hdr__soon">Блог</FutureLink></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="hdr__phone" href={phones[0].href}>{phones[0].label}</a>
+      <a class="btn btn--sm btn--yellow hdr__tg" href={telegram.href} target="_blank" rel="noopener">
+        <Icon name="telegram" size={18} />Telegram
+      </a>
+      <div class="hdr__lang" data-rec="R-101">
+        <span aria-current="true" lang="uk">UA</span>
+        <FutureLink note={SOON} class="hdr__soon">RU</FutureLink>
+      </div>
+      <a class="hdr__icon hdr__call" href={phones[0].href} aria-label={`Подзвонити ${phones[0].label}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <button class="hdr__icon hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню" data-menu-toggle>
+        <Icon name="menu" size={24} class="hdr__i-open" />
+        <Icon name="close" size={24} class="hdr__i-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" hidden>
+    <div class="container menu__in">
+      <nav aria-label="Меню розділів">
+        <ul class="menu__list">
+          {nav.map((i) => <li><a href={i.href} data-menu-close>{i.label}</a></li>)}
+          <li><FutureLink note={SOON} class="menu__soon">Блог</FutureLink></li>
+        </ul>
+      </nav>
+      <div class="menu__contacts">
+        {phones.map((p) => <a class="menu__phone" href={p.href}>{p.label}</a>)}
+        <a class="btn btn--yellow menu__btn" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Написати в Telegram</a>
+        <a class="menu__mail" href={email.href}>{email.label}</a>
+        <div class="menu__lang" data-rec="R-101">
+          <span aria-current="true">Українська</span>
+          <FutureLink note={SOON} class="menu__soon">Русский</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

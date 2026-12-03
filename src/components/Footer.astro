@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo-on-navy.png";
+import FutureLink from "./FutureLink.astro";
+import { phones, telegram, email, address, socials, SOON } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="ftr on-navy">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top">
+        <Image src={logo} alt="NSDgroup, на початок сторінки" widths={[158, 316]} sizes="158px" width={158} height={60} loading="lazy" />
+      </a>
+      <p class="ftr__slogan">Від ідеї до реалізації. Дизайн, ремонт і будівництво в Києві та області з 2004 року.</p>
+    </div>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Зв’язок</h2>
+      <ul>
+        {phones.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        <li><a href={telegram.href} target="_blank" rel="noopener">Telegram {telegram.label}</a></li>
+        <li><a href={email.href}>{email.label}</a></li>
+      </ul>
+    </div>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Офіс</h2>
+      <address>
+        <a href={address.map} target="_blank" rel="noopener">{address.street}, {address.city}, {address.postal}</a>
+        <span>Графік {address.hours}</span>
+      </address>
+      <ul class="ftr__social" aria-label="Соцмережі">
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container ftr__bottom">
+    <p>© 2004–{year} NSDgroup</p>
+    <ul class="ftr__legal">
+      <li><FutureLink note={SOON} class="ftr__soon">Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={SOON} class="ftr__soon">Політика cookies</FutureLink></li>
+    </ul>
+  </div>
+</footer>
